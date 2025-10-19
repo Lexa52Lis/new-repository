@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Котопоиск - сервис для любителей фильмов{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+      .card:hover {
+        transform: scale(1.015);
+        transition: "transform 0.3s ease";
+        box-shadow: "0 8px 16px rgba(0, 0, 0, 0.15)"}
+
+      .rating-stars {
+        color: #f5c518;
+        font-size: 1.2rem;}
+
+      .description {
+        max-height: 4.2em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 0.95rem;
+        color: #555;}
+
+      .badge-genre {
+        background-color: #ffc107;
+        color: #000;
+        font-weight: 500;
+        font-size: 0.8rem;
+        margin-right: 5px;}
+
+</style>
+</head>
+<body>
+    {% include 'includes/header.html' %}
+    
+    <div class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    
+    {% include 'includes/footer.html' %}
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+<div class="preloader">
+  <div class="space-cat">
+    <div class="helmet"></div>
+    <div class="cat-face">
+      <div class="ears">
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+      </div>
+      <div class="eyes">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+      </div>
+      <div class="mouth"></div>
+    </div>
+    <div class="stars">
+      <div class="star" style="--i:1"></div>
+      <div class="star" style="--i:2"></div>
+      <div class="star" style="--i:3"></div>
+      <div class="star" style="--i:4"></div>
+      <div class="star" style="--i:5"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.space-cat {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 30px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.helmet {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 3px solid #6e44ff;
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(110, 68, 255, 0.5),
+              inset 0 0 15px rgba(110, 68, 255, 0.3);
+}
+
+.cat-face {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ears {
+  position: relative;
+  width: 80px;
+  height: 40px;
+}
+
+.ear {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 30px solid #b892ff;
+}
+
+.ear.left {
+  left: 0;
+  transform: rotate(-20deg);
+  animation: ear-twitch-left 2s infinite;
+}
+
+.ear.right {
+  right: 0;
+  transform: rotate(20deg);
+  animation: ear-twitch-right 2s infinite;
+}
+
+.eyes {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.eye {
+  width: 15px;
+  height: 20px;
+  background: #1a1a2e;
+  border-radius: 50%;
+  animation: blink 3s infinite;
+}
+
+.mouth {
+  width: 20px;
+  height: 5px;
+  margin: 10px auto 0;
+  border-bottom: 2px solid #1a1a2e;
+  border-radius: 0 0 50% 50%;
+}
+
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle calc(3s * var(--i)) infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes ear-twitch-left {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(-30deg); }
+}
+
+@keyframes ear-twitch-right {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(30deg); }
+}
+
+@keyframes blink {
+  0%, 45%, 55%, 100% { height: 20px; }
+  50% { height: 5px; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1); }
+}
+</style>
+</body>
+</html>
